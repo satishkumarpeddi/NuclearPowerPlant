@@ -204,6 +204,10 @@ function createScene(env) {
   const hotPath = [[-1.4, 10.5, 0], [1.2, 10.5, 0], [3.4, 6, 0], [3.8, 1.8, 0]];
   const coldPath = [[6.3, 1.8, 0], [7.2, .9, 1], [2, .9, 1.4], [-4, .9, 1.4], [-4, 1.4, .6]];
   pipe(hotPath, .55, pipeM, RB, 40); pipe(coldPath, .5, pipeM, RB, 40);
+  // water filling the primary-loop pipes (hot leg tinted by reactor power, cold leg stays blue)
+  const hotWM = M(0x3f8fe0, .12, 0, { transparent: true, opacity: .9, emissive: 0x0a2a55, emissiveIntensity: .6 });
+  const coldWM = M(0x2f86e0, .12, 0, { transparent: true, opacity: .9, emissive: 0x0a2a66, emissiveIntensity: .6 });
+  pipe(hotPath, .42, hotWM, RB, 40); pipe(coldPath, .38, coldWM, RB, 40);
   // steam generator
   const SG = group(5, 0, 0, RB), sgM = GL(0x8c96a1, .22, { metalness: .7 });
   cyl(2.0, 2.0, 11, sgM, 0, 6, 0, SG, 40);
@@ -225,6 +229,7 @@ function createScene(env) {
   const steamPath = [[5, 17.5, 0], [5, 19, 0], [8, 18.6, 0], [13.2, 17.5, 0], [19, 15, 0], [22, 9, 0], [23.5, 6, 0]];
   const feedPath = [[33, 1, 4], [20, 1, 4], [13.2, 1, 4], [9.4, 2, 3.2], [8.6, 6, 1.6], [8.2, 11, .6], [7, 11.2, .3]];
   pipe(steamPath, .5, pipeM, scene, 60); pipe(feedPath, .35, pipeM, scene, 60);
+  pipe(feedPath, .26, M(0x3a9be8, .12, 0, { transparent: true, opacity: .9, emissive: 0x0a3a77, emissiveIntensity: .6 }), scene, 60);
   // emergency tanks
   const tankM = M(0x2b5fb0, .4, .5, { emissive: 0x2255ff, emissiveIntensity: 0 });
   const ecc = [[-9.5, 3, -7], [-1, 3, -9]]; ecc.forEach(p => { cyl(1.4, 1.4, 5, tankM, p[0], p[1], p[2], RB, 24); });
@@ -353,7 +358,7 @@ function createScene(env) {
   const loop = [[-4, 1.6, 0], [-4, 4, 0], [-4, 7.8, 0], [-1.4, 10.5, 0], [1.2, 10.5, 0], [3.4, 6, 0], [3.8, 1.8, 0], [4, 5, 0], [4.2, 9.5, 0], [5, 10.4, 0], [5.8, 9.5, 0], [6, 5, 0], [6.3, 1.8, 0], [7.2, .9, 1], [2, .9, 1.4], [-4, .9, 1.2]];
   const loopT = [0, .35, .95, 1, 1, .95, .92, .85, .7, .6, .55, .4, .3, .2, .1, 0];
   const nL = loop.length;
-  flow(loop, true, 300, .035, true, .3, u => { const f = u * nL, i = Math.floor(f) % nL, k = f - Math.floor(f); return tcol(lerp(loopT[i], loopT[(i + 1) % nL], k) * clamp(power(cur) * 1.1)); }, t => ramp(t, st(13), at(13, .4)), .3, scene);
+  flow(loop, true, 300, .035, true, .3, u => { const f = u * nL, i = Math.floor(f) % nL, k = f - Math.floor(f); return tcol(lerp(loopT[i], loopT[(i + 1) % nL], k) * clamp(power(cur) * 1.1)); }, t => ramp(t, st(4) + 1.2, st(4) + 3), .22, scene);
   let cur = 0; upd.unshift(t => { cur = t; });
   flow(steamPath, false, 120, .22, false, .5, () => WHITE, t => ramp(t, at(19, .7), at(20, .6)), .35, scene);
   flow(feedPath, false, 80, .06, true, .3, () => [.3, .65, 1], t => ramp(t, at(29, .1), at(29, .5)), .2, scene);
@@ -529,14 +534,15 @@ function createScene(env) {
   const _tmp = [0, 0, 0];
   function update(t, aspect, viewH) {
     camera.aspect = aspect; camera.updateProjectionMatrix(); U.uScale.value = viewH / (2 * Math.tan(46 * Math.PI / 360));
-    const c = camAt(t), sh = .05 + .5 * bump(t, at(11, .6), 1.2) * .6;
-    camera.position.set(c[0] + sh * Math.sin(t * 17.3) * .6 + .04 * Math.sin(t * .9), c[1] + sh * Math.cos(t * 19.1) * .6 + .03 * Math.sin(t * 1.3), c[2] + .04 * Math.cos(t * .7));
+    const c = camAt(t);
+    camera.position.set(c[0], c[1], c[2]);
     camera.lookAt(c[3], c[4], c[5]); sky.position.copy(camera.position);
     upd.forEach(f => f(t));
     // reactor
     const p = power(t), g = Math.min(1.1, p * .75);
     fuelM.emissiveIntensity = g; const wc = tcol(clamp(p * .85)); setRGB(coolM.color, wc); setRGB(coolM.emissive, [wc[0] * .35, wc[1] * .3, wc[2] * .3]);
     for (let i = 0; i < 36; i++) setI(ctrl, i, ctrlPos[i][0], ctrlYb(t) + 2.5, ctrlPos[i][1], 1, 1, 1); ctrl.instanceMatrix.needsUpdate = true; spider.position.y = ctrlYb(t) + 5.1;
+    { const hc = tcol(.5 + .5 * clamp(p)); setRGB(hotWM.color, hc); setRGB(hotWM.emissive, [hc[0] * .45, hc[1] * .35, hc[2] * .3]); const cc = tcol(.05 + .12 * clamp(p)); setRGB(coldWM.color, cc); setRGB(coldWM.emissive, [cc[0] * .3, cc[1] * .3, cc[2] * .4]); }
     pelletDemo(t);
     tubeM.emissiveIntensity = .1 + .5 * ramp(t, st(13), st(17)); setRGB(secM.color, mix3([.23, .56, .82], [.6, .8, .95], boil(t)));
     secM.opacity = .55 * ramp(t, st(17), at(17, .6)); steamM.opacity = .26 * boil(t) * (.8 + .2 * Math.sin(t * 5));
