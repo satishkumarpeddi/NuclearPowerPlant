@@ -1,7 +1,7 @@
 (function () {
   const $ = id => document.getElementById(id);
   const ALIGN = JSON.parse($('align').textContent), SCRIPT = JSON.parse($('script').textContent);
-  if (!window.THREE) { $('msg').textContent = 'three.js could not load (needs internet once for the CDN). Connect and reload.'; return; }
+  if (!window.THREE) { $('msg').textContent = 'three.js could not load (embedded copy missing). Rebuild with scripts/build.py.'; return; }
   const THREE = window.THREE, glc = document.createElement('canvas');
   const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
