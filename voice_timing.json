@@ -1,0 +1,368 @@
+{
+ "audio_length": 215.5,
+ "intro": 3.5,
+ "video_length": 221.5,
+ "method": "silence-gap + dynamic programming (not a transcript)",
+ "sentences": [
+  {
+   "i": 0,
+   "audio_t0": 0.0,
+   "audio_t1": 3.92,
+   "video_t0": 3.5,
+   "video_t1": 7.42,
+   "te": "మన ఇంట్లో కరెంట్ పోతే ఫ్యాన్ ఆగిపోతుంది... వెంటనే మనకు టెన్షన్ మొదలవుతుంది!",
+   "en": "When the power goes out at home, the fan stops, and we start to worry!"
+  },
+  {
+   "i": 1,
+   "audio_t0": 4.63,
+   "audio_t1": 8.57,
+   "video_t0": 8.13,
+   "video_t1": 12.07,
+   "te": "కానీ అసలు ఆ కరెంట్ ఎక్కడ తయారవుతుందో ఎప్పుడైనా ఆలోచించారా?",
+   "en": "But have you ever wondered where that electricity is actually made?"
+  },
+  {
+   "i": 2,
+   "audio_t0": 9.26,
+   "audio_t1": 18.12,
+   "video_t0": 12.76,
+   "video_t1": 21.62,
+   "te": "బొగ్గు కాల్చకుండా, నీటిని నేరుగా విద్యుత్‌గా మార్చకుండా... ఒక చిన్న అణువును పగలగొట్టి వేల మెగావాట్ల కరెంట్ తయారుచేస్తారంటే నమ్ముతారా?",
+   "en": "Without burning coal, without turning water directly into electricity... would you believe thousands of megawatts come from splitting one tiny atom?"
+  },
+  {
+   "i": 3,
+   "audio_t0": 18.93,
+   "audio_t1": 23.86,
+   "video_t0": 22.43,
+   "video_t1": 27.36,
+   "te": "అదే న్యూక్లియర్ పవర్ ప్లాంట్! రండి, దీని వెనుక ఉన్న అసలు కథేంటో చూద్దాం!",
+   "en": "That is the nuclear power plant! Come, let's see the real story behind it!"
+  },
+  {
+   "i": 4,
+   "audio_t0": 24.76,
+   "audio_t1": 28.7,
+   "video_t0": 28.26,
+   "video_t1": 32.2,
+   "te": "ముందుగా ఈ భారీ భవనంలోకి వెళ్దాం. ఇదే న్యూక్లియర్ రియాక్టర్!",
+   "en": "First, let's step into this huge building. This is the nuclear reactor!"
+  },
+  {
+   "i": 5,
+   "audio_t0": 29.38,
+   "audio_t1": 36.28,
+   "video_t0": 32.88,
+   "video_t1": 39.78,
+   "te": "ఇందులో యురేనియం అనే ఇంధనాన్ని చిన్న చిన్న సిలిండర్లుగా తయారుచేసి, మెటల్ ట్యూబ్స్‌లో పెడతారు. వీటినే ఫ్యూయల్ రాడ్స్ అంటారు.",
+   "en": "Here, uranium fuel is made into small cylinders and placed inside metal tubes. These are called fuel rods."
+  },
+  {
+   "i": 6,
+   "audio_t0": 37.11,
+   "audio_t1": 38.91,
+   "video_t0": 40.61,
+   "video_t1": 42.41,
+   "te": "ఇప్పుడు అసలు మ్యాజిక్ మొదలవుతుంది!",
+   "en": "Now the real magic begins!"
+  },
+  {
+   "i": 7,
+   "audio_t0": 39.8,
+   "audio_t1": 47.8,
+   "video_t0": 43.3,
+   "video_t1": 51.3,
+   "te": "ఒక న్యూట్రాన్ వెళ్లి యురేనియం అణువును ఢీకొడుతుంది. దాంతో ఆ అణువు విడిపోయి వేడితో పాటు మరిన్ని న్యూట్రాన్లను విడుదల చేస్తుంది.",
+   "en": "A neutron hits a uranium atom. The atom splits, releasing heat and more neutrons."
+  },
+  {
+   "i": 8,
+   "audio_t0": 48.31,
+   "audio_t1": 51.03,
+   "video_t0": 51.81,
+   "video_t1": 54.53,
+   "te": "ఈ న్యూట్రాన్లు మళ్లీ మరిన్ని అణువులను విడగొడతాయి.",
+   "en": "Those neutrons split even more atoms."
+  },
+  {
+   "i": 9,
+   "audio_t0": 51.76,
+   "audio_t1": 56.72,
+   "video_t0": 55.26,
+   "video_t1": 60.22,
+   "te": "ఇలా ఒకదాని తర్వాత ఒకటి జరిగే ఈ ప్రక్రియనే న్యూక్లియర్ చైన్ రియాక్షన్ అంటారు.",
+   "en": "This chain of one split after another is called a nuclear chain reaction."
+  },
+  {
+   "i": 10,
+   "audio_t0": 58.54,
+   "audio_t1": 60.15,
+   "video_t0": 62.04,
+   "video_t1": 63.65,
+   "te": "అయితే ఇక్కడ ఒక చిన్న సమస్య ఉంది!",
+   "en": "But there is a small problem here!"
+  },
+  {
+   "i": 11,
+   "audio_t0": 60.59,
+   "audio_t1": 64.27,
+   "video_t0": 64.09,
+   "video_t1": 67.77,
+   "te": "ఈ రియాక్షన్‌ను అలాగే వదిలేస్తే పరిస్థితి అదుపు తప్పుతుంది కదా!",
+   "en": "If we leave this reaction alone, it will get out of control, right?"
+  },
+  {
+   "i": 12,
+   "audio_t0": 65.29,
+   "audio_t1": 71.11,
+   "video_t0": 68.79,
+   "video_t1": 74.61,
+   "te": "అందుకే కంట్రోల్ రాడ్స్ ఉంటాయి. ఇవి అదనపు న్యూట్రాన్లను పీల్చేసి రియాక్షన్ వేగాన్ని నియంత్రిస్తాయి.",
+   "en": "That is why there are control rods. They absorb the extra neutrons and control the speed of the reaction."
+  },
+  {
+   "i": 13,
+   "audio_t0": 72.02,
+   "audio_t1": 76.71,
+   "video_t0": 75.52,
+   "video_t1": 80.21,
+   "te": "ఇక రియాక్టర్‌లో ఉత్పత్తి అయ్యే వేడిని బయటకు తీసుకెళ్లడానికి కూలెంట్ ఉపయోగిస్తారు.",
+   "en": "The heat produced in the reactor is carried away by a coolant."
+  },
+  {
+   "i": 14,
+   "audio_t0": 77.64,
+   "audio_t1": 84.27,
+   "video_t0": 81.14,
+   "video_t1": 87.77,
+   "te": "సింపుల్‌గా చెప్పాలంటే... రియాక్టర్ పని చేయడం ఒకటైతే, దానికి ఓవర్ హీట్ కాకుండా చూసుకోవడం మరో ముఖ్యమైన పని!",
+   "en": "Simply put... making the reactor work is one job; keeping it from overheating is another important one!"
+  },
+  {
+   "i": 15,
+   "audio_t0": 86.55,
+   "audio_t1": 89.23,
+   "video_t0": 90.05,
+   "video_t1": 92.73,
+   "te": "ఇప్పుడు ఈ వేడిని ఉపయోగించి ఆవిరిని తయారుచేయాలి.",
+   "en": "Now we must use this heat to make steam."
+  },
+  {
+   "i": 16,
+   "audio_t0": 89.84,
+   "audio_t1": 91.54,
+   "video_t0": 93.34,
+   "video_t1": 95.04,
+   "te": "దానికోసం స్టీమ్ జనరేటర్ ఉంటుంది.",
+   "en": "For that there is the steam generator."
+  },
+  {
+   "i": 17,
+   "audio_t0": 92.34,
+   "audio_t1": 97.51,
+   "video_t0": 95.84,
+   "video_t1": 101.01,
+   "te": "రియాక్టర్ నుంచి వచ్చిన వేడి నీరు ఒక పైప్‌లో ప్రవహిస్తుంది. మరో పైప్‌లో వేరే నీరు ఉంటుంది.",
+   "en": "Hot water from the reactor flows in one pipe. Different water is in another pipe."
+  },
+  {
+   "i": 18,
+   "audio_t0": 98.46,
+   "audio_t1": 104.22,
+   "video_t0": 101.96,
+   "video_t1": 107.72,
+   "te": "ఈ రెండు నీళ్లు కలవవు. కానీ మొదటి పైప్‌లోని వేడి రెండో పైప్‌లోని నీటికి బదిలీ అవుతుంది.",
+   "en": "These two waters never mix. But the heat of the first pipe passes to the water in the second."
+  },
+  {
+   "i": 19,
+   "audio_t0": 104.71,
+   "audio_t1": 109.57,
+   "video_t0": 108.21,
+   "video_t1": 113.07,
+   "te": "దాంతో రెండో పైప్‌లోని నీరు మరిగి, అధిక పీడనంతో కూడిన ఆవిరిగా మారుతుంది.",
+   "en": "So the water in the second pipe boils and becomes high-pressure steam."
+  },
+  {
+   "i": 20,
+   "audio_t0": 110.16,
+   "audio_t1": 114.25,
+   "video_t0": 113.66,
+   "video_t1": 117.75,
+   "te": "అంటే ఇక్కడ నీళ్లను మరిగించడానికి కూడా ఒక ప్రత్యేక సిస్టమ్ ఉందన్నమాట!",
+   "en": "So there is a special system just to boil water!"
+  },
+  {
+   "i": 21,
+   "audio_t0": 115.18,
+   "audio_t1": 117.67,
+   "video_t0": 118.68,
+   "video_t1": 121.17,
+   "te": "ఇప్పుడు వచ్చిన ఆవిరిని టర్బైన్ వైపు పంపిస్తారు.",
+   "en": "Now the steam is sent towards the turbine."
+  },
+  {
+   "i": 22,
+   "audio_t0": 118.35,
+   "audio_t1": 120.93,
+   "video_t0": 121.85,
+   "video_t1": 124.43,
+   "te": "ఆ ఆవిరి వేగంగా వచ్చి టర్బైన్ బ్లేడ్లను తిప్పుతుంది.",
+   "en": "The steam rushes in and spins the turbine blades."
+  },
+  {
+   "i": 23,
+   "audio_t0": 121.55,
+   "audio_t1": 124.46,
+   "video_t0": 125.05,
+   "video_t1": 127.96,
+   "te": "టర్బైన్‌కు ఒక షాఫ్ట్ ద్వారా జనరేటర్ కనెక్ట్ అయి ఉంటుంది.",
+   "en": "A generator is connected to the turbine by a shaft."
+  },
+  {
+   "i": 24,
+   "audio_t0": 125.2,
+   "audio_t1": 132.01,
+   "video_t0": 128.7,
+   "video_t1": 135.51,
+   "te": "టర్బైన్ తిరిగితే జనరేటర్ కూడా తిరుగుతుంది. దాంతో విద్యుదయస్కాంత ప్రభావం ద్వారా కరెంట్ ఉత్పత్తి అవుతుంది.",
+   "en": "When the turbine spins, the generator spins too, and electricity is produced by electromagnetic effect."
+  },
+  {
+   "i": 25,
+   "audio_t0": 132.42,
+   "audio_t1": 139.45,
+   "video_t0": 135.92,
+   "video_t1": 142.95,
+   "te": "ఇక్కడ గమనించండి... ఇంత పెద్ద పవర్ ప్లాంట్‌లో కూడా చివరికి పని చేసేది ఒక తిరిగే యంత్రం అన్నమాట!",
+   "en": "Notice this... even in such a huge power plant, what finally works is a spinning machine!"
+  },
+  {
+   "i": 26,
+   "audio_t0": 139.83,
+   "audio_t1": 143.48,
+   "video_t0": 143.33,
+   "video_t1": 146.98,
+   "te": "మరి టర్బైన్‌ను తిప్పిన ఆవిరిని ఏం చేస్తారు? బయటకు వదిలేస్తారా?",
+   "en": "So what happens to the steam that spun the turbine? Is it just released outside?"
+  },
+  {
+   "i": 27,
+   "audio_t0": 144.0,
+   "audio_t1": 146.35,
+   "video_t0": 147.5,
+   "video_t1": 149.85,
+   "te": "అబ్బే! అంత ఖరీదైన ఆవిరిని అలా వదిలేస్తారా!",
+   "en": "No way! Would anyone release such costly steam like that!"
+  },
+  {
+   "i": 28,
+   "audio_t0": 146.87,
+   "audio_t1": 152.21,
+   "video_t0": 150.37,
+   "video_t1": 155.71,
+   "te": "దానిని కండెన్సర్‌లోకి పంపించి చల్లబరుస్తారు. దాంతో ఆవిరి మళ్లీ నీరుగా మారుతుంది.",
+   "en": "It is sent into the condenser and cooled. The steam turns back into water."
+  },
+  {
+   "i": 29,
+   "audio_t0": 152.82,
+   "audio_t1": 156.61,
+   "video_t0": 156.32,
+   "video_t1": 160.11,
+   "te": "ఆ నీటిని తిరిగి స్టీమ్ జనరేటర్‌కు పంపిస్తారు.",
+   "en": "That water is sent back to the steam generator."
+  },
+  {
+   "i": 30,
+   "audio_t0": 157.23,
+   "audio_t1": 160.89,
+   "video_t0": 160.73,
+   "video_t1": 164.39,
+   "te": "ఇక కూలింగ్ టవర్స్‌లో వేడిని బయటకు పంపించి నీటిని చల్లబరుస్తారు.",
+   "en": "In the cooling towers, heat is released outside and the water is cooled."
+  },
+  {
+   "i": 31,
+   "audio_t0": 161.78,
+   "audio_t1": 164.63,
+   "video_t0": 165.28,
+   "video_t1": 168.13,
+   "te": "వాటి పైన కనిపించే తెల్లటి పొగ కూడా ఎక్కువగా నీటి ఆవిరే!",
+   "en": "The white cloud seen above them is also mostly water vapour!"
+  },
+  {
+   "i": 32,
+   "audio_t0": 165.61,
+   "audio_t1": 169.27,
+   "video_t0": 169.11,
+   "video_t1": 172.77,
+   "te": "ఇంత పెద్ద రియాక్షన్ జరుగుతుంది కాబట్టి సేఫ్టీ కూడా చాలా ముఖ్యం.",
+   "en": "With such a big reaction going on, safety is very important too."
+  },
+  {
+   "i": 33,
+   "audio_t0": 169.97,
+   "audio_t1": 176.37,
+   "video_t0": 173.47,
+   "video_t1": 179.87,
+   "te": "అందుకే రియాక్టర్ చుట్టూ బలమైన కంటైన్‌మెంట్ నిర్మాణం, అత్యవసర కూలింగ్ వ్యవస్థలు, అనేక రక్షణ వ్యవస్థలు ఉంటాయి.",
+   "en": "So around the reactor there is a strong containment structure, emergency cooling systems and many protection systems."
+  },
+  {
+   "i": 34,
+   "audio_t0": 177.2,
+   "audio_t1": 184.58,
+   "video_t0": 180.7,
+   "video_t1": 188.08,
+   "te": "ఇక జనరేటర్‌లో తయారైన కరెంట్‌ను ట్రాన్స్‌ఫార్మర్ ద్వారా అధిక వోల్టేజ్‌కు పెంచి, ట్రాన్స్‌మిషన్ లైన్ల ద్వారా మన ప్రాంతాలకు పంపిస్తారు.",
+   "en": "The electricity made in the generator is raised to high voltage by a transformer and sent to our areas through transmission lines."
+  },
+  {
+   "i": 35,
+   "audio_t0": 185.4,
+   "audio_t1": 188.58,
+   "video_t0": 188.9,
+   "video_t1": 192.08,
+   "te": "అక్కడ సబ్‌స్టేషన్లలో వోల్టేజ్ తగ్గించి మన ఇళ్లకు చేరుస్తారు.",
+   "en": "There, substations reduce the voltage and deliver it to our homes."
+  },
+  {
+   "i": 36,
+   "audio_t0": 189.18,
+   "audio_t1": 190.19,
+   "video_t0": 192.68,
+   "video_t1": 193.69,
+   "te": "ఇప్పుడు అర్థమైందా?",
+   "en": "Now do you understand?"
+  },
+  {
+   "i": 37,
+   "audio_t0": 190.96,
+   "audio_t1": 203.58,
+   "video_t0": 194.46,
+   "video_t1": 207.08,
+   "te": "ఒక చిన్న యురేనియం అణువుతో మొదలైన కథ... రియాక్టర్, ఆవిరి, టర్బైన్, జనరేటర్ దాటుకుంటూ చివరికి మన ఇంట్లో ఫ్యాన్ తిరిగే వరకు వస్తుంది!",
+   "en": "A story that began with one tiny uranium atom... passes the reactor, steam, turbine, generator, and finally reaches the fan turning in our home!"
+  },
+  {
+   "i": 38,
+   "audio_t0": 204.49,
+   "audio_t1": 210.85,
+   "video_t0": 207.99,
+   "video_t1": 214.35,
+   "te": "నిజంగా చెప్పాలంటే... మనం స్విచ్ వేయగానే ఫ్యాన్ తిరగడం వెనుక ఇంత పెద్ద కథ ఉంటుందని ఎవరైనా ఊహిస్తారా!",
+   "en": "Truly... who would imagine such a big story behind the fan turning when we flip the switch!"
+  },
+  {
+   "i": 39,
+   "audio_t0": 211.55,
+   "audio_t1": 215.43,
+   "video_t0": 215.05,
+   "video_t1": 218.93,
+   "te": "మరి ఇలాంటి ఆసక్తికరమైన సైన్స్ విషయాల కోసం ఛానల్‌ను సబ్‌స్క్రైబ్ చేయండి!",
+   "en": "And for more interesting science like this, subscribe to the channel!"
+  }
+ ]
+}

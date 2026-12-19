@@ -1,0 +1,79 @@
+When the power goes out at home, the fan stops, and we start to worry!
+
+But have you ever wondered where that electricity is actually made?
+
+Without burning coal, without turning water directly into electricity... would you believe thousands of megawatts come from splitting one tiny atom?
+
+That is the nuclear power plant! Come, let's see the real story behind it!
+
+First, let's step into this huge building. This is the nuclear reactor!
+
+Here, uranium fuel is made into small cylinders and placed inside metal tubes. These are called fuel rods.
+
+Now the real magic begins!
+
+A neutron hits a uranium atom. The atom splits, releasing heat and more neutrons.
+
+Those neutrons split even more atoms.
+
+This chain of one split after another is called a nuclear chain reaction.
+
+But there is a small problem here!
+
+If we leave this reaction alone, it will get out of control, right?
+
+That is why there are control rods. They absorb the extra neutrons and control the speed of the reaction.
+
+The heat produced in the reactor is carried away by a coolant.
+
+Simply put... making the reactor work is one job; keeping it from overheating is another important one!
+
+Now we must use this heat to make steam.
+
+For that there is the steam generator.
+
+Hot water from the reactor flows in one pipe. Different water is in another pipe.
+
+These two waters never mix. But the heat of the first pipe passes to the water in the second.
+
+So the water in the second pipe boils and becomes high-pressure steam.
+
+So there is a special system just to boil water!
+
+Now the steam is sent towards the turbine.
+
+The steam rushes in and spins the turbine blades.
+
+A generator is connected to the turbine by a shaft.
+
+When the turbine spins, the generator spins too, and electricity is produced by electromagnetic effect.
+
+Notice this... even in such a huge power plant, what finally works is a spinning machine!
+
+So what happens to the steam that spun the turbine? Is it just released outside?
+
+No way! Would anyone release such costly steam like that!
+
+It is sent into the condenser and cooled. The steam turns back into water.
+
+That water is sent back to the steam generator.
+
+In the cooling towers, heat is released outside and the water is cooled.
+
+The white cloud seen above them is also mostly water vapour!
+
+With such a big reaction going on, safety is very important too.
+
+So around the reactor there is a strong containment structure, emergency cooling systems and many protection systems.
+
+The electricity made in the generator is raised to high voltage by a transformer and sent to our areas through transmission lines.
+
+There, substations reduce the voltage and deliver it to our homes.
+
+Now do you understand?
+
+A story that began with one tiny uranium atom... passes the reactor, steam, turbine, generator, and finally reaches the fan turning in our home!
+
+Truly... who would imagine such a big story behind the fan turning when we flip the switch!
+
+And for more interesting science like this, subscribe to the channel!
