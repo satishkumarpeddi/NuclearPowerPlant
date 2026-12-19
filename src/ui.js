@@ -7,15 +7,19 @@
   renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const S = createScene({ THREE, ALIGN, makeCanvas });
+  const S = createScene({ THREE, ALIGN, makeCanvas, renderer });
   const out = $('out'), ctx = out.getContext('2d'), audio = $('voice');
+  let post = true; const grain = makeCanvas(128, 128); { const g = grain.getContext('2d'), im = g.createImageData(128, 128); for (let i = 0; i < 128 * 128; i++) { const v = 90 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 165 | 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); }
   let W = 720, H = 1280, t = 0, playing = false, speed = 1, last = 0, tags = true, rec = null;
   const FONT = '"Noto Sans Telugu","Nirmala UI","Gautami","Vani",sans-serif', COL = { g: '#3ddc84', r: '#ff4d4d', o: '#ffa534' };
   function setQ(q) { const m = { hi: [1080, 1920], md: [720, 1280], lo: [540, 960] }[q]; W = m[0]; H = m[1]; out.width = W; out.height = H; renderer.setSize(W, H, false); }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function fit(text, px, maxW) { ctx.font = '600 ' + px + 'px ' + FONT; const w = ctx.measureText(text).width; return w > maxW ? px * maxW / w : px; }
   function draw(tt) {
-    const d = S.update(tt, W / H, H); renderer.render(S.scene, S.camera); ctx.drawImage(glc, 0, 0);
+    const d = S.update(tt, W / H, H); renderer.render(S.scene, S.camera); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(glc, 0, 0);
+    if (post) { ctx.save(); ctx.filter = 'brightness(.75) contrast(2.4) blur(' + (W / 90) + 'px)'; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .2; ctx.drawImage(glc, 0, 0); ctx.restore(); ctx.filter = 'none';
+      const vg = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = .05; ctx.drawImage(grain, (Math.floor(tt * 24) * 97) % 200 - 200, (Math.floor(tt * 24) * 61) % 200 - 200, W + 400, H + 400); ctx.globalAlpha = 1; }
     const s = W / 1080; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (d.flash > .01) { ctx.fillStyle = 'rgba(190,225,255,' + Math.min(.9, d.flash) + ')'; ctx.fillRect(0, 0, W, H); }
     if (tags) {
@@ -56,7 +60,7 @@
   $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([SCRIPT.join('\n\n')], { type: 'text/plain' })); a.download = 'voiceover_script_te.txt'; a.click(); };
   $('file').onchange = e => { if (e.target.files[0]) { audio.src = URL.createObjectURL(e.target.files[0]); alert('Voice replaced. Sentence timing still uses the embedded alignment; re-run scripts/align_voice.py for a new recording.'); } };
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play(); } else if (e.code === 'ArrowRight') seek(t + 2); else if (e.code === 'ArrowLeft') seek(t - 2); });
-  $('panel').innerHTML = SCRIPT.map((l, i) => '<p onclick="window.__seek(' + (S.S[i].a) + ')">' + l + '</p>').join(''); window.__seek = seek;
+  $('panel').innerHTML = SCRIPT.map((l, i) => '<p onclick="window.__seek(' + (S.S[i].a) + ')">' + l + '</p>').join(''); window.__seek = seek; window.__setPost = v => { post = v; };
   setQ('md'); requestAnimationFrame(loop);
   (document.fonts && document.fonts.load ? document.fonts.load('600 40px "Noto Sans Telugu"', 'తెలుగు') : Promise.resolve()).catch(() => { }).then(() => seek(0));
 })();

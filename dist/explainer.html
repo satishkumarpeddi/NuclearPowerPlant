@@ -59,11 +59,11 @@ function createScene(env) {
 
   // ---------------------------------------------------------------- basics
   const scene = new T.Scene();
-  scene.fog = new T.FogExp2(0xcfe3f5, 0.0014);
+  scene.fog = new T.FogExp2(0xc4d9ee, 0.0011);
   const camera = new T.PerspectiveCamera(46, 9 / 16, 0.3, 3000);
   const U = { uScale: { value: 1000 } };
   const upd = [];
-  const M = (c, r = .55, m = .1, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m }, o || {}));
+  const M = (c, r = .55, m = .1, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m, envMapIntensity: .5 }, o || {}));
   const GL = (c, op, o) => M(c, .2, .1, Object.assign({ transparent: true, opacity: op, depthWrite: false }, o || {}));
   function mesh(g, m, x, y, z, parent) { const o = new T.Mesh(g, m); o.position.set(x || 0, y || 0, z || 0); (parent || scene).add(o); return o; }
   function box(w, h, d, m, x, y, z, parent) { return mesh(new T.BoxGeometry(w, h, d), m, x, y, z, parent); }
@@ -116,46 +116,76 @@ function createScene(env) {
   }
 
   // ---------------------------------------------------------------- sky, light, ground
-  const sky = mesh(new T.SphereGeometry(1500, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: {},
-    vertexShader: 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader: 'varying vec3 vP;void main(){float h=normalize(vP).y;vec3 top=vec3(.13,.38,.82),hor=vec3(.82,.91,1.);gl_FragColor=vec4(mix(hor,top,pow(clamp(h,0.,1.),.5)),1.);}' }));
+  const SKYFS = 'varying vec3 vP;void main(){vec3 d=normalize(vP);float h=d.y;vec3 top=vec3(.10,.33,.78),hor=vec3(.86,.92,1.);vec3 c=mix(hor,top,pow(clamp(h,0.,1.),.45));' +
+    'vec3 sd=normalize(vec3(-.5,.62,.45));float sdt=max(dot(d,sd),0.);c+=vec3(1.,.82,.55)*(pow(sdt,6.)*.22+pow(sdt,300.)*3.);' +
+    'c=mix(c,vec3(.36,.45,.30),smoothstep(0.,-.25,h));gl_FragColor=vec4(c,1.);}';
+  const SKYVS = 'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  const skyMat = () => new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: {}, vertexShader: SKYVS, fragmentShader: SKYFS });
+  const sky = mesh(new T.SphereGeometry(1500, 32, 16), skyMat());
   sky.renderOrder = -10;
-  scene.add(new T.HemisphereLight(0xcfe2ff, 0x58683f, 0.85));
-  const sun = new T.DirectionalLight(0xfff0d4, 2.0); sun.position.set(-70, 110, 60); sun.target.position.set(30, 0, -10);
+  if (env.renderer && T.PMREMGenerator) {
+    const es = new T.Scene(); es.add(new T.Mesh(new T.SphereGeometry(500, 32, 16), skyMat()));
+    const pm = new T.PMREMGenerator(env.renderer); scene.environment = pm.fromScene(es, 0.03).texture; pm.dispose();
+  }
+  scene.add(new T.HemisphereLight(0xcfe2ff, 0x58683f, 0.32));
+  const sun = new T.DirectionalLight(0xffe2b0, 1.65); sun.position.set(-70, 110, 60); sun.target.position.set(30, 0, -10);
   sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
   Object.assign(sun.shadow.camera, { left: -100, right: 100, top: 90, bottom: -90, near: 10, far: 400 }); sun.shadow.bias = -0.0004;
   scene.add(sun); scene.add(sun.target);
   const inLight = new T.PointLight(0xffffff, 0.7, 48); inLight.position.set(0, 14, 4); scene.add(inLight);
   const hallLight = new T.PointLight(0xfff4e0, 0.6, 50); hallLight.position.set(38, 10, 2); scene.add(hallLight);
 
-  function noiseTex(base, v, rep) {
-    const c = env.makeCanvas(256, 256), x = c.getContext('2d'); x.fillStyle = base; x.fillRect(0, 0, 256, 256);
-    for (let i = 0; i < 2600; i++) { const g = 120 + hash(i) * v; x.fillStyle = 'rgba(' + (g * .6 | 0) + ',' + (g | 0) + ',' + (g * .45 | 0) + ',.25)'; x.fillRect(hash(i + .3) * 256, hash(i + .7) * 256, 3, 3); }
-    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep, rep); return t;
+  function fieldTex() {
+    const c = env.makeCanvas(1024, 1024), x = c.getContext('2d'); x.fillStyle = '#5d8a45'; x.fillRect(0, 0, 1024, 1024);
+    const pal = ['#6c9a4c', '#7aa653', '#8fae56', '#b2b060', '#a3955a', '#557f3e', '#4f7a3c', '#c0b66c'];
+    for (let gy = 0; gy < 8; gy++) for (let gx = 0; gx < 8; gx++) { const h = hash(gx * 13 + gy * 7.7); x.fillStyle = pal[(h * 8) | 0]; x.fillRect(gx * 128 + 4, gy * 128 + 4, 120, 118);
+      x.strokeStyle = 'rgba(40,60,30,.25)'; x.lineWidth = 1; for (let k = 0; k < 14; k++) { x.beginPath(); if (h > .5) { x.moveTo(gx * 128, gy * 128 + k * 9); x.lineTo(gx * 128 + 120, gy * 128 + k * 9); } else { x.moveTo(gx * 128 + k * 9, gy * 128); x.lineTo(gx * 128 + k * 9, gy * 128 + 118); } x.stroke(); } }
+    for (let i = 0; i < 9000; i++) { const g = 90 + hash(i) * 90; x.fillStyle = 'rgba(' + (g * .6 | 0) + ',' + (g | 0) + ',' + (g * .4 | 0) + ',.18)'; x.fillRect(hash(i + .3) * 1024, hash(i + .7) * 1024, 3, 3); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(16, 16); if (t.anisotropy !== undefined) t.anisotropy = 8; return t;
   }
-  const ground = mesh(new T.PlaneGeometry(2000, 2000), M(0x6a9a4e, 1, 0, { map: noiseTex('#5f8f46', 90, 90) }), 30, -0.1, 0);
+  function concreteTex(rx, ry, tone) {
+    const c = env.makeCanvas(512, 512), x = c.getContext('2d'); x.fillStyle = tone; x.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 7000; i++) { const g = 130 + hash(i) * 110 | 0; x.fillStyle = 'rgba(' + g + ',' + g + ',' + (g - 6) + ',.22)'; x.fillRect(hash(i + .3) * 512, hash(i + .7) * 512, 2 + hash(i * 3) * 3, 2); }
+    x.strokeStyle = 'rgba(70,72,74,.55)'; x.lineWidth = 2; for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(0, k * 128 + 1); x.lineTo(512, k * 128 + 1); x.stroke(); }
+    x.strokeStyle = 'rgba(70,72,74,.3)'; for (let k = 0; k < 8; k++) { x.beginPath(); x.moveTo(k * 64 + (k % 2 ? 32 : 0), 0); x.lineTo(k * 64 + (k % 2 ? 32 : 0), 512); x.stroke(); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); return t;
+  }
+  const ground = mesh(new T.PlaneGeometry(2600, 2600), M(0xb8c0b0, 1, 0, { map: fieldTex(), envMapIntensity: .08 }), 30, -0.1, 0);
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+  for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2 + hash(i) * .2, r = 760 + hash(i * 3) * 300, hw = 120 + hash(i * 5) * 150, hh = 40 + hash(i * 7) * 85;
+    const h = mesh(new T.SphereGeometry(1, 20, 12), M(new T.Color().setHSL(.28 + hash(i) * .06, .28, .30 + hash(i * 9) * .08), 1, 0, { envMapIntensity: .2 }), 30 + Math.cos(a) * r, -hh * .15, Math.sin(a) * r); h.scale.set(hw, hh, hw * .8); }
+  const cloudM = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75, fog: false, depthWrite: false });
+  const clouds = inst(new T.SphereGeometry(1, 12, 8), cloudM, 150); let cn = 0;
+  for (let k = 0; k < 14; k++) { const cx = (hash(k * 2.1) - .5) * 1500, cz = (hash(k * 3.3) - .5) * 1500, cy = 230 + hash(k * 4.7) * 140;
+    for (let j = 0; j < 10; j++) setI(clouds, cn++, cx + (hash(k * 10 + j) - .5) * 120, cy + (hash(k * 11 + j) - .5) * 14, cz + (hash(k * 12 + j) - .5) * 60, 40 + hash(k * 13 + j) * 40, 9 + hash(k * 14 + j) * 8, 26 + hash(k * 15 + j) * 20); }
+  while (cn < 150) setI(clouds, cn++, 0, -999, 0, 0, 0, 0);
   const lake = mesh(new T.PlaneGeometry(900, 300), M(0x2f77a8, .15, .2), 20, -0.02, 230); lake.rotation.x = -Math.PI / 2;
   const slabM = M(0xa8abad, .85, .05);
-  const slab = box(104, .3, 74, slabM, 28, 0, -17); slab.receiveShadow = true; slab.position.y = -0.02;
+  const slab = box(136, .3, 74, slabM, 12, 0, -17); slab.receiveShadow = true; slab.position.y = -0.02;
   const road = M(0x34373b, .9, 0);
-  box(260, .06, 6, road, 60, .16, 22); box(6, .06, 70, road, -26, .16, -12); box(150, .06, 5, road, 150, .06, 12);
+  box(260, .06, 6, road, 60, .16, 22); box(6, .06, 90, road, -58, .16, -12); box(150, .06, 5, road, 150, .06, 12);
   // props: storage tanks, side buildings
   [[-24, -32], [-24, -40], [70, -32]].forEach((p, i) => { const g = group(p[0], 0, p[1]); cyl(3.2, 3.2, 6, M(0xdfe3e6, .5, .3), 0, 3, 0, g, 24); cyl(3.3, 3.3, .3, M(0xb44, .6, .2), 0, 6.1, 0, g, 24); });
   [[-22, 8, 8, 5, 12], [72, -2, 7, 5, 8], [66, 10, 10, 5, 6]].forEach(b => { const o = box(b[2], b[4], b[3], M(0xe9ecee, .7, .05), b[0], b[4] / 2, b[1]); o.castShadow = true; });
+  // unit 2 (exterior only), vent stack, switch tanks: gives the site its real scale
+  const U2 = group(-36, 0, -14), cTex = concreteTex(10, 2, '#cfd0d0'), u2M = M(0xdadbdb, .9, 0, { map: cTex, bumpMap: cTex, bumpScale: .6 });
+  cyl(13, 13, 20, u2M, 0, 10, 0, U2, 64).castShadow = true; mesh(new T.SphereGeometry(13, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), u2M, 0, 20, 0, U2).scale.y = .6;
+  box(22, 14, 16, M(0xc9cdd0, .8, .1), 22, 7, 4, U2).castShadow = true; box(14, 9, 12, M(0xd5d8da, .8, .1), -2, 4.5, 18, U2).castShadow = true;
+  const ventG = group(-12, 0, 16); for (let k = 0; k < 8; k++) cyl(1.5 - k * .05, 1.55 - k * .05, 7.5, M(k % 2 ? 0xf2f2f0 : 0xc8352b, .6, .1), 0, 3.75 + k * 7.5, 0, ventG, 20).castShadow = true;
+  [[100, -24], [110, -24], [100, -34], [110, -34]].forEach(q => { const b = group(q[0], 0, q[1]); cyl(3, 3, 6, M(0xe4e6e8, .45, .4), 0, 3, 0, b, 24); mesh(new T.SphereGeometry(3, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2), M(0xe4e6e8, .45, .4), 0, 6, 0, b).scale.y = .4; });
   // trees (instanced)
   const trees = []; for (let i = 0; i < 900 && trees.length < 520; i++) {
     const x = -260 + hash(i * 1.3) * 560, z = -260 + hash(i * 2.9) * 420;
     if (x > -32 && x < 82 && z > -60 && z < 28) continue; if (x > 98 && x < 168 && z > -40 && z < 28) continue; if (z > 14 && z < 30) continue; if (z > 70) continue; trees.push([x, z, .8 + hash(i * 4.1) * 1.1]);
   }
   const trunkM = M(0x5b4631, 1, 0), leafM = M(0x2f6b2f, .95, 0);
-  const tT = inst(new T.CylinderGeometry(.3, .4, 2, 6), trunkM, trees.length), tL = inst(new T.ConeGeometry(2, 6, 8), leafM, trees.length);
-  trees.forEach((p, i) => { setI(tT, i, p[0], p[2], p[1], p[2], p[2], p[2]); setI(tL, i, p[0], 2 + 3 * p[2], p[1], p[2], p[2], p[2]); setC(tL, i, .12 + hash(i) * .12, .34 + hash(i + 9) * .2, .12); });
-  tL.instanceColor.needsUpdate = true; tL.castShadow = false;
+  const tT = inst(new T.CylinderGeometry(.3, .4, 2, 6), trunkM, trees.length), tL = inst(new T.ConeGeometry(2, 6, 8), leafM, trees.length), tB = inst(new T.IcosahedronGeometry(2.4, 1), leafM, trees.length);
+  trees.forEach((p, i) => { const dec = hash(i * 6.7) > .55; setI(tT, i, p[0], p[2], p[1], p[2], p[2], p[2]); if (dec) { setI(tL, i, 0, -999, 0, 0, 0, 0); setI(tB, i, p[0], 3.6 * p[2], p[1], p[2], p[2] * .85, p[2]); } else { setI(tB, i, 0, -999, 0, 0, 0, 0); setI(tL, i, p[0], 2 + 3 * p[2], p[1], p[2], p[2], p[2]); } const cc = [.12 + hash(i) * .14, .34 + hash(i + 9) * .2, .12 + hash(i + 4) * .05]; setC(tL, i, cc[0], cc[1], cc[2]); setC(tB, i, cc[0] * 1.2 + .04, cc[1] * 1.1, cc[2]); });
+  tL.instanceColor.needsUpdate = true; tB.instanceColor.needsUpdate = true; tB.castShadow = false; tL.castShadow = false;
 
   // ---------------------------------------------------------------- containment + reactor
   const RB = group(0, 0, 0);
-  const contM = M(0xd3d5d6, .9, 0, { transparent: true, opacity: 1, emissive: 0x000000 });
+  const cTex2 = concreteTex(10, 2, '#cfd0d0'), contM = M(0xe2e3e3, .88, 0, { map: cTex2, bumpMap: cTex2, bumpScale: .6, transparent: true, opacity: 1, emissive: 0x000000 });
   const contC = mesh(new T.CylinderGeometry(13, 13, 20, 64, 1, true), contM, 0, 10, 0, RB);
   const contD = mesh(new T.SphereGeometry(13, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2), contM, 0, 20, 0, RB); contD.scale.y = .6;
   const contS = mesh(new T.CircleGeometry(13, 48), contM, 0, 20, 0, RB); contS.visible = false;
@@ -272,7 +302,7 @@ function createScene(env) {
   box(12.6, .5, 6, GL(0x2d7fd0, .6, { emissive: 0x0a3a66, emissiveIntensity: .5 }), 0, .75, 0, cond);
   // cooling towers (cut open to show water falling)
   const prof = []; for (let i = 0; i <= 24; i++) { const y = i / 24, r = 6.2 + 4.8 * Math.pow(1 - y, 2.2) + 1.0 * y * y; prof.push(new T.Vector2(r, y * 42)); }
-  const twrM = M(0xb9b4ab, .95, 0, { side: T.DoubleSide });
+  const tTex = concreteTex(12, 5, '#bdb8ae'), twrM = M(0xcdc8be, .92, 0, { side: T.DoubleSide, map: tTex, bumpMap: tTex, bumpScale: .5 });
   [30, 54].forEach(x => {
     const g = group(x, 0, -40);
     const tw = mesh(new T.LatheGeometry(prof, 64, .65, Math.PI * 2 - 1.3), twrM, 0, 0, 0, g); tw.castShadow = true;
@@ -576,15 +606,19 @@ if (typeof module !== 'undefined') module.exports = { createScene };
   renderer.setPixelRatio(1); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .9;
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
-  const S = createScene({ THREE, ALIGN, makeCanvas });
+  const S = createScene({ THREE, ALIGN, makeCanvas, renderer });
   const out = $('out'), ctx = out.getContext('2d'), audio = $('voice');
+  let post = true; const grain = makeCanvas(128, 128); { const g = grain.getContext('2d'), im = g.createImageData(128, 128); for (let i = 0; i < 128 * 128; i++) { const v = 90 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 165 | 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); }
   let W = 720, H = 1280, t = 0, playing = false, speed = 1, last = 0, tags = true, rec = null;
   const FONT = '"Noto Sans Telugu","Nirmala UI","Gautami","Vani",sans-serif', COL = { g: '#3ddc84', r: '#ff4d4d', o: '#ffa534' };
   function setQ(q) { const m = { hi: [1080, 1920], md: [720, 1280], lo: [540, 960] }[q]; W = m[0]; H = m[1]; out.width = W; out.height = H; renderer.setSize(W, H, false); }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function fit(text, px, maxW) { ctx.font = '600 ' + px + 'px ' + FONT; const w = ctx.measureText(text).width; return w > maxW ? px * maxW / w : px; }
   function draw(tt) {
-    const d = S.update(tt, W / H, H); renderer.render(S.scene, S.camera); ctx.drawImage(glc, 0, 0);
+    const d = S.update(tt, W / H, H); renderer.render(S.scene, S.camera); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(glc, 0, 0);
+    if (post) { ctx.save(); ctx.filter = 'brightness(.75) contrast(2.4) blur(' + (W / 90) + 'px)'; ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .2; ctx.drawImage(glc, 0, 0); ctx.restore(); ctx.filter = 'none';
+      const vg = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = .05; ctx.drawImage(grain, (Math.floor(tt * 24) * 97) % 200 - 200, (Math.floor(tt * 24) * 61) % 200 - 200, W + 400, H + 400); ctx.globalAlpha = 1; }
     const s = W / 1080; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (d.flash > .01) { ctx.fillStyle = 'rgba(190,225,255,' + Math.min(.9, d.flash) + ')'; ctx.fillRect(0, 0, W, H); }
     if (tags) {
@@ -625,7 +659,7 @@ if (typeof module !== 'undefined') module.exports = { createScene };
   $('dl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([SCRIPT.join('\n\n')], { type: 'text/plain' })); a.download = 'voiceover_script_te.txt'; a.click(); };
   $('file').onchange = e => { if (e.target.files[0]) { audio.src = URL.createObjectURL(e.target.files[0]); alert('Voice replaced. Sentence timing still uses the embedded alignment; re-run scripts/align_voice.py for a new recording.'); } };
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play(); } else if (e.code === 'ArrowRight') seek(t + 2); else if (e.code === 'ArrowLeft') seek(t - 2); });
-  $('panel').innerHTML = SCRIPT.map((l, i) => '<p onclick="window.__seek(' + (S.S[i].a) + ')">' + l + '</p>').join(''); window.__seek = seek;
+  $('panel').innerHTML = SCRIPT.map((l, i) => '<p onclick="window.__seek(' + (S.S[i].a) + ')">' + l + '</p>').join(''); window.__seek = seek; window.__setPost = v => { post = v; };
   setQ('md'); requestAnimationFrame(loop);
   (document.fonts && document.fonts.load ? document.fonts.load('600 40px "Noto Sans Telugu"', 'తెలుగు') : Promise.resolve()).catch(() => { }).then(() => seek(0));
 })();
