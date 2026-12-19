@@ -4,7 +4,7 @@
 function createScene(env) {
   const T = env.THREE, ALIGN = env.ALIGN;
   // ---------------------------------------------------------------- timing
-  const INTRO = 3.5, TAIL = 2.5;
+  const INTRO = 0, TAIL = 2.5; // voice starts at 0:00 (no silent intro)
   const S = ALIGN.sentences.map(s => ({ a: s.t0 + INTRO, b: s.t1 + INTRO }));
   const T_END = ALIGN.length + INTRO + TAIL;
   const st = i => S[i].a, en = i => S[i].b, du = i => S[i].b - S[i].a;
@@ -471,7 +471,7 @@ function createScene(env) {
 
   // ---------------------------------------------------------------- camera script
   const K = [
-    [0, -150, 85, 170, 30, 8, -14], [INTRO - .2, 92, 6, 26, 124, 3, 6], [at(0, .8), 96, 4.5, 22, 124, 3, 6],
+    [0, -150, 85, 170, 30, 8, -14], [2.7, 92, 6, 26, 124, 3, 6], [at(0, .8), 96, 4.5, 22, 124, 3, 6],
     [st(1) + .3, 104, 16, 34, 92, 5, 0], [st(2) + .5, 70, 70, 120, 36, 10, -10], [st(3), -78, 44, 96, 22, 16, -12], [en(3) + .3, -30, 28, 64, 18, 10, -8],
     [st(4) + .5, -4, 17, 34, -2, 9, 0], [en(4), -5, 6.5, 11.5, -4, 4.6, 7.6],
     [st(5) + .3, -4.4, 5, 12, -4, 4.6, 7.6], [at(5, .6), -5.5, 5.5, 11.5, -4, 4.6, 7.6], [en(5), -10, 8, 8.5, -4, 5.5, 0],
@@ -576,7 +576,7 @@ function createScene(env) {
     });
     out.flash = Math.max(bump(t, st(6) + 1.05, .3), bump(t, st(10) + .85, .3));
     out.fade = Math.max(1 - ramp(t, 0, .5), ramp(t, T_END - .8, T_END));
-    out.end = ramp(t, at(39, .55), at(39, .8)) * .95;
+    out.end = ramp(t, at(39, .55), at(39, .8)) * .95; out.endT = t - at(39, .55);
     return out;
   }
   return { scene, camera, update, T_END, INTRO, S, sentences: ALIGN.sentences, debug: { K, G, nuc, PILLS } };
